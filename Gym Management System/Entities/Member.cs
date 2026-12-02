@@ -1,0 +1,8 @@
+﻿namespace Gym_Management_System.Entities
+{
+    public class Member : GymUser
+    {
+        public string? Photo { get; set; }
+        public ICollection<Membership> Memberships { get; set; } = new HashSet<Membership>();
+    }
+}

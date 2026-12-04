@@ -1,4 +1,6 @@
-﻿namespace Gym_Management_System.Entities
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace Gym_Management_System.Entities
 {
     public class Plan : BaseEntity
     {

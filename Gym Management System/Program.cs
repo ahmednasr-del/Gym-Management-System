@@ -33,7 +33,8 @@ namespace Gym_Management_System
             {
                 opt.AddProfile(new MappingProfile());
             });
-            
+            builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
+            builder.Services.AddScoped<ITrainerService, TrainerService>();
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.

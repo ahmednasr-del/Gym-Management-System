@@ -1,4 +1,6 @@
-﻿using Gym_Management_System.ViewModels.Members;
+﻿using Gym_Management_System.Entities;
+using Gym_Management_System.ViewModels.Members;
+using Gym_Management_System.ViewModels.Memberships;
 
 namespace Gym_Management_System.Services.Interfaces
 {
@@ -14,5 +16,7 @@ namespace Gym_Management_System.Services.Interfaces
         Task<bool> UpdateMemberDetailsAsync(int id, UpdateMemberViewModel model,CancellationToken ct = default);
 
         Task<bool> RemoveMemberAsync(int id, CancellationToken ct = default);
+
+      
     }
 }

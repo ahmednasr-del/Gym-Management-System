@@ -1,0 +1,55 @@
+﻿using Gym_Management_System.Context;
+using Gym_Management_System.Entities;
+using Microsoft.EntityFrameworkCore;
+using System.Runtime.CompilerServices;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+
+namespace Gym_Management_System.DataSeeding
+{
+    public static class GymDataSeeding
+    {
+        public static async Task SeedAsync(GymDbContext dbContext,string seedFilePath,ILogger logger,CancellationToken ct=default)
+        {
+            try
+            {
+                if(!await dbContext.Plans.AnyAsync(ct))
+                {
+                    var plans = LoadDataFromJsonFile<Plan>("plans.json", seedFilePath);
+                    if(plans.Count > 0)
+                    {
+                        dbContext.Plans.AddRange(plans);
+                        logger.LogInformation("Seeded {Count}",plans.Count);
+                    }
+                }
+                if (dbContext.ChangeTracker.HasChanges())
+                {
+                    await dbContext.SaveChangesAsync(ct);
+                }
+            }
+            catch (Exception ex)
+            {
+               logger.LogError(ex, "data seeding failed");
+                throw;
+            }
+        }
+        private static List<T> LoadDataFromJsonFile<T>(string fileName,string folderName)
+        {
+            var filePath=Path.Combine(folderName, fileName); //Files/plans.json
+            if (!File.Exists(filePath))
+            {
+                throw new FileNotFoundException($"Seed data file not found : {fileName}");
+            }
+            var data = File.ReadAllText(filePath);
+
+            var options = new JsonSerializerOptions
+            {
+                PropertyNameCaseInsensitive = true
+            };
+
+            options.Converters.Add(new JsonStringEnumConverter());
+
+            return JsonSerializer.Deserialize<List<T>>(data, options) ?? [];
+        }
+    }
+}

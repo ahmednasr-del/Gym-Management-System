@@ -35,15 +35,21 @@ namespace Gym_Management_System.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(CreateMemberViewModel model,CancellationToken ct = default)
+        public async Task<IActionResult> Create(CreateMemberViewModel model, CancellationToken ct = default)
         {
-            if(!ModelState.IsValid) return View(model);
+            if (model.PhotoFile == null || model.PhotoFile.Length == 0)
+            {
+                ModelState.AddModelError(nameof(model.PhotoFile), "Please select a profile photo.");
+            }
+
+            if (!ModelState.IsValid)
+                return View(model);
 
             var member = await _memberService.CreateMemberAsync(model, ct);
 
-            if(!member)
+            if (!member)
             {
-                ModelState.AddModelError(string.Empty, "Member email or phone exists or is old enough");
+                ModelState.AddModelError(string.Empty, "Member email or phone exists or is not old enough");
                 return View(model);
             }
 

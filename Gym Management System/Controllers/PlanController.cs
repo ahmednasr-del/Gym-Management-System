@@ -4,12 +4,14 @@ using Gym_Management_System.Repositories.Classes;
 using Gym_Management_System.Repositories.Interfaces;
 using Gym_Management_System.Services.Interfaces;
 using Gym_Management_System.ViewModels.Plans;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Threading.Tasks;
 
 namespace Gym_Management_System.Controllers
 {
+    [Authorize]
     public class PlanController : Controller
     {
         private IPlanService _planService;
